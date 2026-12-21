@@ -49,6 +49,7 @@
         <a class="nav-link" href="#lineas">Líneas</a>
         <a class="nav-link" href="#integridad">Integridad</a>
         <a class="nav-link" href="#resultados">Resultados</a>
+        <a class="nav-link" href="#modelo-publico">Modelo Público</a>
         <a class="nav-link" href="#falsificaciones">Falsificaciones</a>
         <a class="nav-link" href="#experimentos">Experimentos</a>
         <a class="nav-link" href="#publicaciones">Publicaciones</a>
@@ -72,6 +73,7 @@
       <li><a class="mobile-nav-link" href="#lineas">Líneas de Investigación</a></li>
       <li><a class="mobile-nav-link" href="#integridad">Carta de Integridad Científica</a></li>
       <li><a class="mobile-nav-link" href="#resultados">Resultados Verificados y Medidos</a></li>
+      <li><a class="mobile-nav-link" href="#modelo-publico">Modelo Público (Hugging Face)</a></li>
       <li><a class="mobile-nav-link" href="#falsificaciones">Resultados Falsificados</a></li>
       <li><a class="mobile-nav-link" href="#experimentos">Experimentos Abiertos</a></li>
       <li><a class="mobile-nav-link" href="#publicaciones">Publicaciones, Artefactos y PQC</a></li>
@@ -508,6 +510,66 @@
             <strong>Nota de encuadre académico:</strong> las pruebas variacionales sobre matrices de Gram tipo Báez–Duarte y cocientes de Robin en aritmética Q15 se emplean estrictamente como bancos de estrés para aritmética de punto fijo y certificación formal en Lean 4 —<strong>no constituyen afirmación alguna sobre la Hipótesis de Riemann</strong>—. Asimismo, el suavizado de gradientes regularizado laplaciano es una métrica empírica de estabilidad de optimización, <strong>no un teorema físico de Navier–Stokes</strong>.
           </p>
         </aside>
+      </div>
+    </section>
+
+    <!-- Sección 3B: Primer Modelo Público en Hugging Face (Research Preview) -->
+    <section id="modelo-publico" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Primer Lanzamiento Abierto &middot; Research Preview</span>
+          <h2 class="section-title">AFT-Ouroboros v6.9 (215M Edge) en Hugging Face</h2>
+          <p class="section-desc">
+            Primer artefacto público de pesos cuantizados (<code>Q8_ALL</code>, <code>233,22 MiB</code>) bajo licencia <strong>Apache 2.0</strong>, certificado físicamente en silicio Intel Celeron N4020 (<code>x86-64 SSE2</code> estricto) y publicado para inspección, modificación y evaluación abierta bajo nuestra Carta de Integridad Científica.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </span>
+              <span class="pill pill-mono pill-measured">[Medido] &middot; Celeron N4020 SSE2</span>
+            </div>
+            <h3 class="card-title">Métricas físicas certificadas (<code>Cycle 4F</code>)</h3>
+            <p class="card-subtitle"><code>215,90M</code> parámetros &middot; Híbrido <code>3:1</code> (<code>16L</code>, <code>d=768</code>) &middot; <code>Q8_ALL</code> (<code>233,22 MiB</code>)</p>
+            <ul class="feature-list">
+              <li><strong>Throughput nativo sin AVX2:</strong> <code>24,40 tok/s</code> (2 hilos) y <code>15,47 tok/s</code> (1 hilo) con <code>0</code> instrucciones AVX/AVX2/FMA/SSE4 y paridad <em>bit-exact</em> <code>1T == 2T</code> (<code>00000d9501112ed9</code>).</li>
+              <li><strong>Huella física de memoria:</strong> pico de <code>245,46 MiB</code> de <code>VmRSS</code> completo en RAM sobre un equipo de <code>4 GiB</code> DDR4.</li>
+              <li><strong>Retención fuera de ventana <em>sink</em>:</strong> <code>+8,7472 nats</code> (<code>6.292,83&times;</code>) en <code>BETA-719</code> a distancia de <code>326</code> tokens.</li>
+              <li><strong>Auditoría 100% no vista (<code>Unseen 12-Axis</code>):</strong> <code>6/12</code> (S1) y <code>9/12</code> (S1&rarr;S2), sellada con <code>SHA-256</code> (<code>2e0034d3e787730c...</code>).</li>
+            </ul>
+            <p style="margin-top: 1.25rem;">
+              <a class="repo-link" href="https://huggingface.co/Estebaneg/Ouroboros-v6.9-215M-Edge" target="_blank" rel="noopener noreferrer">
+                Explorar pesos y Model Card en Hugging Face &rarr;
+              </a>
+            </p>
+          </article>
+
+          <article class="card card-static">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <span class="pill pill-mono pill-verified">Apache 2.0 &middot; Compuerta IP</span>
+            </div>
+            <h3 class="card-title">Alcance abierto y propiedad intelectual reservada</h3>
+            <p class="card-subtitle">Pesos modificables libremente &middot; Recetas de entrenamiento y kernels internos reservados</p>
+            <ul class="feature-list">
+              <li><strong>Artefactos liberados (Apache 2.0):</strong> pesos cuantizados <code>ouroboros_v69_215m_q8all.ouro6</code> (<code>SHA-256</code> verificado), tokenizador BPE (<code>32.768</code> tokens) y binario CLI Linux <code>x86-64 SSE2</code> para evaluación reproducible.</li>
+              <li><strong>Propiedad intelectual privada:</strong> recetas de entrenamiento en TPU, datasets curados/sintéticos, pesos maestros FP32, código fuente de kernels SIMD y demostraciones formales en curso permanecen reservados.</li>
+              <li><strong>Limitaciones honestas:</strong> modelo compacto de investigación (<code>215,90M</code>) enfocado en español y razonamiento estructurado básico, con <code>3/12</code> brechas residuales documentadas para la próxima generación.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
